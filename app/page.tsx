@@ -636,16 +636,16 @@ export default function Exhibition() {
       lastTouchYRef.current = y;
       touchVelocityRef.current = delta;
 
-      setTargetScrollOffset((prev) => prev + delta * 1.2);
+      setTargetScrollOffset((prev) => prev + delta * 0.55);
     }
 
     function onTouchEnd() {
-      const initialVelocity = touchVelocityRef.current * 14;
+      const initialVelocity = touchVelocityRef.current * 6;
 
       let velocity = initialVelocity;
 
       function momentumStep() {
-        velocity *= 0.92;
+        velocity *= 0.88;
 
         if (Math.abs(velocity) < 0.3) {
           touchMomentumFrameRef.current = null;
